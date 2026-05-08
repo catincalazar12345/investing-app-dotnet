@@ -8,8 +8,8 @@ namespace investing_app
 {
     public class Portfolio
     {
-        public int IdPortfolio { get; set; }    
-        public int IdInvestor { get; set; }
+        public int PortfolioId { get; set; }    
+        public int InvestorId { get; set; }
         public DateTime CreatedAt {  get; set; }
         public string PortfolioName {  get; set; }
 
@@ -17,8 +17,8 @@ namespace investing_app
         public Portfolio(int idPortfolio, int idInvestor, 
             DateTime createdAt, string portfolioName)
         {
-            IdPortfolio = idPortfolio;
-            IdInvestor = idInvestor;
+            PortfolioId = idPortfolio;
+            InvestorId = idInvestor;
             CreatedAt = createdAt;
             PortfolioName = portfolioName;
         }

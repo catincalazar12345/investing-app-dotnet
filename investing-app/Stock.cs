@@ -8,7 +8,7 @@ namespace investing_app
 {
     public class Stock
     {
-        public int IdStock { get; set; }
+        public int StockId { get; set; }
         public string Symbol { get; set; }
         public string CompanyName { get; set; }
         public decimal CurrentPrice { get; set; }
@@ -21,7 +21,7 @@ namespace investing_app
         public Stock(int idStock, string symbol, string companyName,
             decimal currPrice, string sector)
         {
-            IdStock= idStock;
+            StockId= idStock;
             Symbol= symbol;
             CompanyName= companyName;
             CurrentPrice= currPrice;

@@ -8,7 +8,7 @@ namespace investing_app
 {
     public class Investor
     {
-        public int Id { get; set; }
+        public int InvestorId { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
@@ -17,7 +17,7 @@ namespace investing_app
         public Investor() { }
         public Investor(int id, string name, string email, string phone, decimal init)
         {
-            Id = id;
+            InvestorId = id;
             Name = name;
             if (email.Contains('@') && email.Contains('.'))
             {
