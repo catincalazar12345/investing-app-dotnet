@@ -30,20 +30,20 @@
         {
             this.components = new System.ComponentModel.Container();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.databaseDataSet = new investing_app.DatabaseDataSet();
-            this.databaseDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet = new investing_app._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet();
-            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.investorIdDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.emailDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.phoneDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.initialBudgetDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet = new investing_app._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet();
+            this.databaseDataSet = new investing_app.DatabaseDataSet();
+            this.databaseDataSetBindingSource = new System.Windows.Forms.BindingSource(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.databaseDataSet)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.databaseDataSetBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridView1
@@ -58,32 +58,13 @@
             this.initialBudgetDataGridViewTextBoxColumn});
             this.dataGridView1.DataMember = "Investors";
             this.dataGridView1.DataSource = this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource;
-            this.dataGridView1.Location = new System.Drawing.Point(56, 13);
+            this.dataGridView1.Location = new System.Drawing.Point(37, 8);
+            this.dataGridView1.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(571, 319);
+            this.dataGridView1.Size = new System.Drawing.Size(543, 393);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // databaseDataSet
-            // 
-            this.databaseDataSet.DataSetName = "DatabaseDataSet";
-            this.databaseDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // databaseDataSetBindingSource
-            // 
-            this.databaseDataSetBindingSource.DataSource = this.databaseDataSet;
-            this.databaseDataSetBindingSource.Position = 0;
-            // 
-            // _C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet
-            // 
-            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.DataSetName = "_C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet";
-            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
-            // 
-            // cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource
-            // 
-            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource.DataSource = this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet;
-            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource.Position = 0;
             // 
             // investorIdDataGridViewTextBoxColumn
             // 
@@ -116,20 +97,39 @@
             this.initialBudgetDataGridViewTextBoxColumn.HeaderText = "InitialBudget";
             this.initialBudgetDataGridViewTextBoxColumn.Name = "initialBudgetDataGridViewTextBoxColumn";
             // 
+            // cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource
+            // 
+            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource.DataSource = this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet;
+            this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource.Position = 0;
+            // 
+            // _C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet
+            // 
+            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.DataSetName = "_C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet";
+            this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // databaseDataSet
+            // 
+            this.databaseDataSet.DataSetName = "DatabaseDataSet";
+            this.databaseDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            // 
+            // databaseDataSetBindingSource
+            // 
+            this.databaseDataSetBindingSource.DataSource = this.databaseDataSet;
+            this.databaseDataSetBindingSource.Position = 0;
+            // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1476, 938);
+            this.ClientSize = new System.Drawing.Size(984, 610);
             this.Controls.Add(this.dataGridView1);
-            this.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.Name = "Form1";
             this.Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.databaseDataSet)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.databaseDataSetBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.cUSERSCATINSOURCEREPOSINVESTINGAPPINVESTINGAPPDATABASEMDFDataSetBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
