@@ -74,15 +74,31 @@
     </Compile>
     <Compile Include="Investor.cs" />
     <Compile Include="InvestorsRepository.cs" />
+    <Compile Include="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Portfolio.cs" />
     <Compile Include="PortfolioRepository.cs" />
     <Compile Include="PortfolioStocks.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Session.cs" />
+    <Compile Include="SignupForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignupForm.Designer.cs">
+      <DependentUpon>SignupForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Stock.cs" />
     <Compile Include="StockRepository.cs" />
     <Compile Include="Transaction.cs" />
     <Compile Include="TransactionRepository.cs" />
+    <Compile Include="_C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.cs">
+      <DependentUpon>_C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.xsd</DependentUpon>
+    </Compile>
     <Compile Include="_C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -90,6 +106,9 @@
     </Compile>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -100,6 +119,9 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="SignupForm.resx">
+      <DependentUpon>SignupForm.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="DatabaseDataSet.xsc">
       <DependentUpon>DatabaseDataSet.xsd</DependentUpon>
     </None>

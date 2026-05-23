@@ -11,36 +11,24 @@ namespace investing_app
         public int InvestorId { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
+        public string Password{ get; set; }
         public string PhoneNumber { get; set; }
-        public decimal InitialBudget { get; set; }
+        public decimal Balance { get; set; }
 
         public Investor() { }
-        public Investor(int id, string name, string email, string phone, decimal init)
+        public Investor(int id, string name, string email, string password, string phone, decimal balance)
         {
             InvestorId = id;
             Name = name;
-            if (email.Contains('@') && email.Contains('.'))
-            {
-                Email = email;
-            }
-            else
-            {
-                throw new ArgumentException("Invalid email format.");
-            }
-            if (phone.Length==10)
-            {
-                PhoneNumber=phone;
-            }
-            else
-            {
-                throw new ArgumentException("Invalid phone number");
-            }
-            InitialBudget = init;
+            Email = email;
+            Password = password;
+            PhoneNumber = phone;
+            Balance = balance;
         }
 
         public override string ToString()//afisez info complete
         {
-            return $"{Name} {Email} {PhoneNumber} {InitialBudget}";
+            return $"{Name} {Email} {PhoneNumber} {Balance}";
         }
     }
 }

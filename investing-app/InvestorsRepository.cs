@@ -4,13 +4,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Data.SqlClient;
+using System.Diagnostics;
 
 namespace investing_app
 {
     public class InvestorsRepository
     {
         private const string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;" +
-    @"AttachDbFilename=|DataDirectory|\Database.mdf;" +
+    @"AttachDbFilename=C:\Users\catin\source\repos\investing-app\investing-app\Database.mdf;" +
     @"Integrated Security=True";
         public List<Investor> GetAllInvestors() {
             List<Investor> investors = new List<Investor>();
@@ -27,8 +28,9 @@ namespace investing_app
                     investor.InvestorId = (int)reader["InvestorId"];
                     investor.Name =reader["Name"].ToString();
                     investor.Email =reader["Email"].ToString();
-                    investor.PhoneNumber =reader["PhoneNumber"].ToString();
-                    investor.InitialBudget =(decimal)reader["InitialBudget"];
+                    investor.Password = reader["Password"].ToString();
+                    investor.PhoneNumber =reader["Phone"].ToString();
+                    investor.Balance =(decimal)reader["Balance"];
                     investors.Add(investor);
                 }
             }
@@ -42,8 +44,8 @@ namespace investing_app
                 conn.Open();
                 string query = "SELECT * FROM Investors WHERE InvestorId= @Id";
                 SqlCommand command = new SqlCommand(query, conn);
-                SqlDataReader reader =command.ExecuteReader();
                 command.Parameters.AddWithValue("@Id", id);
+                SqlDataReader reader = command.ExecuteReader();
 
                 if (reader.Read()) //daca am gasit ceva
                 {
@@ -51,8 +53,34 @@ namespace investing_app
                     investor.InvestorId = (int)reader["InvestorId"];
                     investor.Name = reader["Name"].ToString();
                     investor.Email = reader["Email"].ToString();
-                    investor.PhoneNumber = reader["PhoneNumber"].ToString();
-                    investor.InitialBudget = (decimal)reader["InitialBudget"];
+                    investor.Password = reader["Password"].ToString();
+                    investor.PhoneNumber = reader["Phone"].ToString();
+                    investor.Balance = (decimal)reader["Balance"];
+                    return investor;
+                }
+                return null;
+            }
+        }
+
+        public Investor GetInvestorByEmail(string email)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT * FROM Investors WHERE Email= @Email";
+                SqlCommand command = new SqlCommand(query, conn);
+                command.Parameters.AddWithValue("@Email", email);
+                SqlDataReader reader = command.ExecuteReader();
+
+                if (reader.Read()) //daca am gasit ceva
+                {
+                    Investor investor = new Investor();
+                    investor.InvestorId = (int)reader["InvestorId"];
+                    investor.Name = reader["Name"].ToString();
+                    investor.Email = reader["Email"].ToString();
+                    investor.Password= reader["Password"].ToString();
+                    investor.PhoneNumber = reader["Phone"].ToString();
+                    investor.Balance = (decimal)reader["Balance"];
                     return investor;
                 }
                 return null;
@@ -64,13 +92,14 @@ namespace investing_app
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "INSERT INTO Investors VALUES (@Name, @Email, @PhoneNumber, @InitialBudget)";
+                string query = "INSERT INTO Investors VALUES (@Name, @Email, @PhoneNumber, @Balance, @Password)";
                 SqlCommand command = new SqlCommand(query, conn);
                 //SqlDataReader reader = command.ExecuteReader();
                 command.Parameters.AddWithValue("@Name", investor.Name);
                 command.Parameters.AddWithValue("@Email", investor.Email);
+                command.Parameters.AddWithValue("@Password", investor.Password);
                 command.Parameters.AddWithValue("@PhoneNumber", investor.PhoneNumber);
-                command.Parameters.AddWithValue("@InitialBudget", investor.InitialBudget);
+                command.Parameters.AddWithValue("@Balance", investor.Balance);
 
                 command.ExecuteNonQuery();
             }
@@ -83,16 +112,18 @@ namespace investing_app
                 conn.Open();
                 string query = @"UPDATE Investors SET Name = @Name, 
                                Email = @Email, 
-                               PhoneNumber = @PhoneNumber, 
-                               InitialBudget = @InitialBudget 
+                               Password=@Password,
+                               Phone = @PhoneNumber, 
+                               Balance = @Balance 
                                WHERE InvestorId = @Id";
 
                 SqlCommand command = new SqlCommand(query, conn);
                 command.Parameters.AddWithValue("@Id", investor.InvestorId);
                 command.Parameters.AddWithValue("@Name", investor.Name);
                 command.Parameters.AddWithValue("@Email", investor.Email);
+                command.Parameters.AddWithValue("@Password", investor.Password);
                 command.Parameters.AddWithValue("@PhoneNumber", investor.PhoneNumber);
-                command.Parameters.AddWithValue("@InitialBudget", investor.InitialBudget);
+                command.Parameters.AddWithValue("@Balance", investor.Balance);
 
                 command.ExecuteNonQuery();
             }
