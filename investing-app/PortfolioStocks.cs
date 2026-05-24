@@ -17,17 +17,6 @@ namespace investing_app
         public PortfolioStocks() { }
         public PortfolioStocks(int portfolioStockId, int portfolioId, int stockId, int quantity, decimal price)
         {
-            if (portfolioId <= 0)
-                throw new ArgumentException("Invalid Portfolio ID.");
-
-            if (stockId <= 0)
-                throw new ArgumentException("Invalid Stock ID.");
-
-            if (quantity <= 0)
-                throw new ArgumentException("Quantity must be greater than 0.");
-
-            if (price <= 0)
-                throw new ArgumentException("Price must be greater than 0.");
 
             PortfolioStockId = portfolioStockId;
             PortfolioId = portfolioId;
@@ -36,7 +25,7 @@ namespace investing_app
             Price = price;
         }
 
-        public decimal calculateCurrentValue(decimal currPrice) //current price of stock
+        public decimal calculateCurrentValue(decimal currPrice)
         {
             return Quantity * currPrice;
         }

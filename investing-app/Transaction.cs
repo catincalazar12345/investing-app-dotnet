@@ -12,9 +12,9 @@ namespace investing_app
         public int IdTransaction { get; set; }
         public int PortfolioId { get; set; }
         public int StockId { get; set; }
-        public string Type { get; set; } //buy or sell
+        public string Type { get; set; } 
         public int Quantity { get; set; }
-        public decimal Price { get; set; } //selling price, when tranaction took place
+        public decimal Price { get; set; } 
         public DateTime Date { get; set; }
 
         public Transaction() { }
