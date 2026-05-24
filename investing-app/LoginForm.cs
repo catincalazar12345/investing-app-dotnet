@@ -26,25 +26,54 @@ namespace investing_app
         private void btnLogin_Click(object sender, EventArgs e)
         {
             var repo = new InvestorsRepository();
-            var investor = repo.GetInvestorByEmail(txtEmail.Text);
-            if (investor!=null)
+            if(!string.IsNullOrEmpty(txtPassword.Text)|| !string.IsNullOrEmpty(txtPassword.Text))
             {
-                if (investor.Password == txtPassword.Text)
+                var investor = repo.GetInvestorByEmail(txtEmail.Text);
+                if (investor != null)
                 {
-                    Session.CurrentInvestor= investor;
+                    if (investor.Password == txtPassword.Text)
+                    {
+                        Session.CurrentInvestor = investor;
 
-                    var form = new Homepage();
-                    form.ShowDialog();
-                    this.Hide();
+                        var form = new Homepage();
+                        this.Hide();
+                        form.ShowDialog();
+                        this.Close();
+                    }
+
                 }
-
+                else
+                {
+                    MessageBox.Show("Invalid email or password");
+                    return;
+                }
             }
+            else
+            {
+                MessageBox.Show("Fields must not be empty.");
+                return;
+            }
+            
         }
 
         private void btnSignUp_Click(object sender, EventArgs e)
         {
             var formSign = new SignupForm();
             formSign.ShowDialog();
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            if (txtPassword.PasswordChar == '\0')
+            {
+                label3.Text = "Show password";
+                txtPassword.PasswordChar = '*';
+            }
+            else
+            {
+                label3.Text = "Hide password";
+                txtPassword.PasswordChar='\0';
+            }
         }
     }
 }

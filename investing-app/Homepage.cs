@@ -12,6 +12,7 @@ namespace investing_app
 {
     public partial class Homepage : Form
     {
+        PortfolioRepository portfolioRepo = new PortfolioRepository();
         public Homepage()
         {
             InitializeComponent();
@@ -21,12 +22,12 @@ namespace investing_app
             lblPhone.Text = Session.CurrentInvestor.PhoneNumber;
             lblBalance.Text=Session.CurrentInvestor.Balance.ToString();
 
-            PortfolioRepository _portfolioRepo = new PortfolioRepository();
+            
 
-            var portfolios = _portfolioRepo.GetPortfoliosByInvestorId(Session.CurrentInvestor.InvestorId);
+            var portfolios = portfolioRepo.GetPortfoliosByInvestorId(Session.CurrentInvestor.InvestorId);
 
             cmbView.DataSource = portfolios;
-            cmbView.DisplayMember = "Name";  
+            cmbView.DisplayMember = "PortfolioName";  
             cmbView.ValueMember = "PortfolioId";
         }
 
@@ -37,7 +38,10 @@ namespace investing_app
 
         private void btnCreate_Click(object sender, EventArgs e)
         {
-
+            var portForm = new NewPortfolio();
+            portForm.ShowDialog();
+            var portfolios= portfolioRepo.GetPortfoliosByInvestorId(Session.CurrentInvestor.InvestorId);
+            cmbView.DataSource = portfolios;
         }
 
         private void label4_Click(object sender, EventArgs e)
@@ -51,6 +55,15 @@ namespace investing_app
             }
             
 
+        }
+
+        private void buttonView_Click(object sender, EventArgs e)
+        {
+            Portfolio selected = (Portfolio)cmbView.SelectedItem;
+            if (selected == null) return;
+
+            var form = new PortfolioDetails(selected);
+            form.ShowDialog();
         }
     }
 }

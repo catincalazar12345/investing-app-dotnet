@@ -60,11 +60,19 @@ namespace investing_app
             }
 
             Session.CurrentInvestor.Balance -= balance;
-            var portfolio = new Portfolio() { 
+            var invRepo = new InvestorsRepository();
+            invRepo.UpdateInvestor(Session.CurrentInvestor);
 
+            var portfolio = new Portfolio()
+            {
+                InvestorId = Session.CurrentInvestor.InvestorId,
+                CreatedAt= DateTime.Now,
+                Balance=balance,
+                PortfolioName=txtName.Text,
             };
-
-
+            var repo = new PortfolioRepository();
+            repo.CreatePortfolio(portfolio);
+            this.Close();
 
         }
     }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Homepage));
             this.investorsTableAdapter1 = new investing_app._C__USERS_CATIN_SOURCE_REPOS_INVESTING_APP_INVESTING_APP_DATABASE_MDFDataSetTableAdapters.InvestorsTableAdapter();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -39,7 +40,7 @@
             this.cmbView = new System.Windows.Forms.ComboBox();
             this.lblView = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.button1 = new System.Windows.Forms.Button();
+            this.buttonView = new System.Windows.Forms.Button();
             this.label4 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
@@ -133,9 +134,9 @@
             this.lblView.AutoSize = true;
             this.lblView.Location = new System.Drawing.Point(290, 116);
             this.lblView.Name = "lblView";
-            this.lblView.Size = new System.Drawing.Size(79, 13);
+            this.lblView.Size = new System.Drawing.Size(78, 13);
             this.lblView.TabIndex = 8;
-            this.lblView.Text = "View Portfolios:";
+            this.lblView.Text = "Your Portfolios:";
             // 
             // label3
             // 
@@ -146,17 +147,18 @@
             this.label3.TabIndex = 9;
             this.label3.Text = "Available Balance:";
             // 
-            // button1
+            // buttonView
             // 
-            this.button1.BackColor = System.Drawing.Color.Teal;
-            this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button1.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.button1.Location = new System.Drawing.Point(293, 169);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(118, 58);
-            this.button1.TabIndex = 10;
-            this.button1.Text = "View Transactions";
-            this.button1.UseVisualStyleBackColor = false;
+            this.buttonView.BackColor = System.Drawing.Color.Teal;
+            this.buttonView.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.buttonView.ForeColor = System.Drawing.SystemColors.ButtonFace;
+            this.buttonView.Location = new System.Drawing.Point(293, 169);
+            this.buttonView.Name = "buttonView";
+            this.buttonView.Size = new System.Drawing.Size(118, 58);
+            this.buttonView.TabIndex = 10;
+            this.buttonView.Text = "View Portfolio";
+            this.buttonView.UseVisualStyleBackColor = false;
+            this.buttonView.Click += new System.EventHandler(this.buttonView_Click);
             // 
             // label4
             // 
@@ -176,7 +178,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(458, 275);
             this.Controls.Add(this.label4);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.buttonView);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.lblView);
             this.Controls.Add(this.cmbView);
@@ -187,6 +189,7 @@
             this.Controls.Add(this.lblName);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Homepage";
             this.Text = "Homepage";
             this.ResumeLayout(false);
@@ -207,7 +210,7 @@
         private System.Windows.Forms.ComboBox cmbView;
         private System.Windows.Forms.Label lblView;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button buttonView;
         private System.Windows.Forms.Label label4;
     }
 }

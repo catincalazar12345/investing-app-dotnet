@@ -10,8 +10,8 @@ namespace investing_app
     public class TransactionRepository
     {
         private const string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;" +
-            @"AttachDbFilename=|DataDirectory|\Database.mdf;" +
-            @"Integrated Security=True";
+    @"AttachDbFilename=C:\Users\catin\source\repos\investing-app\investing-app\Database.mdf;" +
+    @"Integrated Security=True";
         public List<Transaction> GetAllTransactions()
         {
             List<Transaction> transactions = new List<Transaction>();
@@ -114,32 +114,7 @@ namespace investing_app
                 command.ExecuteNonQuery();
             }
         }
-        public void UpdateTransaction(Transaction transaction)
-        {
-            using (SqlConnection conn = new SqlConnection(connectionString))
-            {
-                conn.Open();
-                string query = @"UPDATE Transactions 
-                           SET PortfolioId = @PortfolioId, 
-                               StockId = @StockId, 
-                               Type = @Type, 
-                               Quantity = @Quantity, 
-                               Price = @Price, 
-                               Date = @Date 
-                           WHERE IdTransaction = @Id";
-
-                SqlCommand command = new SqlCommand(query, conn);
-                command.Parameters.AddWithValue("@Id", transaction.IdTransaction);
-                command.Parameters.AddWithValue("@PortfolioId", transaction.PortfolioId);
-                command.Parameters.AddWithValue("@StockId", transaction.StockId);
-                command.Parameters.AddWithValue("@Type", transaction.Type);
-                command.Parameters.AddWithValue("@Quantity", transaction.Quantity);
-                command.Parameters.AddWithValue("@Price", transaction.Price);
-                command.Parameters.AddWithValue("@Date", transaction.Date);
-
-                command.ExecuteNonQuery();
-            }
-        }
+       
         public void DeleteTransaction(int id)
         {
             using (SqlConnection conn = new SqlConnection(connectionString))

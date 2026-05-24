@@ -12,7 +12,7 @@ namespace investing_app
         public int PortfolioId { get; set; }
         public int StockId { get; set; }
         public int Quantity { get; set; }
-        public decimal Price { get; set; } //selling price
+        public decimal Price { get; set; }
 
         public PortfolioStocks() { }
         public PortfolioStocks(int portfolioStockId, int portfolioId, int stockId, int quantity, decimal price)

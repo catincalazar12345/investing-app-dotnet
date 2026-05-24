@@ -92,7 +92,8 @@ namespace investing_app
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "INSERT INTO Investors VALUES (@Name, @Email, @PhoneNumber, @Balance, @Password)";
+                string query = "INSERT INTO Investors VALUES (@Name, @Email, " +
+                    "@PhoneNumber, @Balance, @Password); SELECT SCOPE_IDENTITY();";
                 SqlCommand command = new SqlCommand(query, conn);
                 //SqlDataReader reader = command.ExecuteReader();
                 command.Parameters.AddWithValue("@Name", investor.Name);
@@ -101,7 +102,7 @@ namespace investing_app
                 command.Parameters.AddWithValue("@PhoneNumber", investor.PhoneNumber);
                 command.Parameters.AddWithValue("@Balance", investor.Balance);
 
-                command.ExecuteNonQuery();
+                investor.InvestorId = Convert.ToInt32(command.ExecuteScalar());
             }
         }
 

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace investing_app
 {
+    [Serializable]
     public class Transaction
     {
         public int IdTransaction { get; set; }
@@ -20,20 +21,6 @@ namespace investing_app
 
         public Transaction(int portfolioId, int stockId, string type, int quantity, decimal price, DateTime date)
         {
-            if (portfolioId <= 0)
-                throw new ArgumentException("Invalid Portfolio ID.");
-
-            if (stockId <= 0)
-                throw new ArgumentException("Invalid Stock ID.");
-
-            if (type != "BUY" && type != "SELL")
-                throw new ArgumentException("Type must be BUY or SELL.");
-
-            if (quantity <= 0)
-                throw new ArgumentException("Quantity must be greater than 0.");
-
-            if (price <= 0)
-                throw new ArgumentException("Price must be greater than 0.");
 
             PortfolioId = portfolioId;
             StockId = stockId;

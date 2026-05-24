@@ -29,6 +29,7 @@ namespace investing_app
                         PortfolioId = (int)reader["PortfolioId"],
                         InvestorId = (int)reader["InvestorId"],
                         CreatedAt = (DateTime)reader["CreatedAt"],
+                        Balance = (decimal)reader["Balance"],
                         PortfolioName = reader["PortfolioName"].ToString()
                     };
                     portfolios.Add(portfolio);
@@ -54,6 +55,7 @@ namespace investing_app
                         PortfolioId = (int)reader["PortfolioId"],
                         InvestorId = (int)reader["InvestorId"],
                         CreatedAt = (DateTime)reader["CreatedAt"],
+                        Balance = (decimal)reader["Balance"],
                         PortfolioName = reader["PortfolioName"].ToString()
                     };
                 }
@@ -79,6 +81,7 @@ namespace investing_app
                         PortfolioId = (int)reader["PortfolioId"],
                         InvestorId = (int)reader["InvestorId"],
                         CreatedAt = (DateTime)reader["CreatedAt"],
+                        Balance = (decimal)reader["Balance"],
                         PortfolioName = reader["PortfolioName"].ToString()
                     };
                     portfolios.Add(portfolio);
@@ -91,12 +94,13 @@ namespace investing_app
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
-                string query = @"INSERT INTO Portfolios (InvestorId, CreatedAt, PortfolioName) 
-                           VALUES (@InvestorId, @CreatedAt, @PortfolioName)";
+                string query = @"INSERT INTO Portfolios (InvestorId, CreatedAt, Balance, PortfolioName) 
+                           VALUES (@InvestorId, @CreatedAt, @Balance, @PortfolioName)";
 
                 SqlCommand command = new SqlCommand(query, conn);
                 command.Parameters.AddWithValue("@InvestorId", portfolio.InvestorId);
                 command.Parameters.AddWithValue("@CreatedAt", portfolio.CreatedAt);
+                command.Parameters.AddWithValue("@Balance", portfolio.Balance);
                 command.Parameters.AddWithValue("@PortfolioName", portfolio.PortfolioName);
 
                 command.ExecuteNonQuery();
@@ -110,6 +114,7 @@ namespace investing_app
                 string query = @"UPDATE Portfolios 
                            SET InvestorId = @InvestorId, 
                                CreatedAt = @CreatedAt, 
+                               Balance=@Balance,
                                PortfolioName = @PortfolioName 
                            WHERE PortfolioId = @Id";
 
@@ -117,6 +122,7 @@ namespace investing_app
                 command.Parameters.AddWithValue("@Id", portfolio.PortfolioId);
                 command.Parameters.AddWithValue("@InvestorId", portfolio.InvestorId);
                 command.Parameters.AddWithValue("@CreatedAt", portfolio.CreatedAt);
+                command.Parameters.AddWithValue("@Balance", portfolio.Balance);
                 command.Parameters.AddWithValue("@PortfolioName", portfolio.PortfolioName);
 
                 command.ExecuteNonQuery();

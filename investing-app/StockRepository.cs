@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -10,12 +11,12 @@ namespace investing_app
     public class StockRepository
     {
         private const string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;" +
-            @"AttachDbFilename=|DataDirectory|\Database.mdf;" +
-            @"Integrated Security=True";
+    @"AttachDbFilename=C:\Users\catin\source\repos\investing-app\investing-app\Database.mdf;" +
+    @"Integrated Security=True";
 
-        public List<Stock> GetAllStocks()
+        public BindingList<Stock> GetAllStocks()
         {
-            List<Stock> stocks = new List<Stock>();
+            BindingList<Stock> stocks = new BindingList<Stock>();
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 conn.Open();
