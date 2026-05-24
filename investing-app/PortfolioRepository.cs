@@ -10,8 +10,8 @@ namespace investing_app
     public class PortfolioRepository
     {
         private const string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;" +
-            @"AttachDbFilename=|DataDirectory|\Database.mdf;" +
-            @"Integrated Security=True";
+    @"AttachDbFilename=C:\Users\catin\source\repos\investing-app\investing-app\Database.mdf;" +
+    @"Integrated Security=True";
         public List<Portfolio> GetAllPortfolios()
         {
             List<Portfolio> portfolios = new List<Portfolio>();

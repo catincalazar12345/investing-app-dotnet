@@ -33,8 +33,9 @@ namespace investing_app
                 {
                     Session.CurrentInvestor= investor;
 
-                    var form = new Form1();
+                    var form = new Homepage();
                     form.ShowDialog();
+                    this.Hide();
                 }
 
             }

@@ -41,13 +41,14 @@
             this.txtBalance = new System.Windows.Forms.TextBox();
             this.txtPassword = new System.Windows.Forms.TextBox();
             this.epInvestors = new System.Windows.Forms.ErrorProvider(this.components);
+            this.label1 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.epInvestors)).BeginInit();
             this.SuspendLayout();
             // 
             // lblName
             // 
             this.lblName.AutoSize = true;
-            this.lblName.Location = new System.Drawing.Point(12, 26);
+            this.lblName.Location = new System.Drawing.Point(13, 77);
             this.lblName.Name = "lblName";
             this.lblName.Size = new System.Drawing.Size(38, 13);
             this.lblName.TabIndex = 0;
@@ -56,7 +57,7 @@
             // lblEmail
             // 
             this.lblEmail.AutoSize = true;
-            this.lblEmail.Location = new System.Drawing.Point(251, 26);
+            this.lblEmail.Location = new System.Drawing.Point(251, 77);
             this.lblEmail.Name = "lblEmail";
             this.lblEmail.Size = new System.Drawing.Size(35, 13);
             this.lblEmail.TabIndex = 1;
@@ -65,7 +66,7 @@
             // lblPhone
             // 
             this.lblPhone.AutoSize = true;
-            this.lblPhone.Location = new System.Drawing.Point(12, 116);
+            this.lblPhone.Location = new System.Drawing.Point(13, 140);
             this.lblPhone.Name = "lblPhone";
             this.lblPhone.Size = new System.Drawing.Size(79, 13);
             this.lblPhone.TabIndex = 2;
@@ -74,7 +75,7 @@
             // lblBalance
             // 
             this.lblBalance.AutoSize = true;
-            this.lblBalance.Location = new System.Drawing.Point(251, 116);
+            this.lblBalance.Location = new System.Drawing.Point(251, 140);
             this.lblBalance.Name = "lblBalance";
             this.lblBalance.Size = new System.Drawing.Size(121, 13);
             this.lblBalance.TabIndex = 3;
@@ -83,7 +84,7 @@
             // lblPassword
             // 
             this.lblPassword.AutoSize = true;
-            this.lblPassword.Location = new System.Drawing.Point(12, 202);
+            this.lblPassword.Location = new System.Drawing.Point(13, 199);
             this.lblPassword.Name = "lblPassword";
             this.lblPassword.Size = new System.Drawing.Size(83, 13);
             this.lblPassword.TabIndex = 4;
@@ -91,7 +92,7 @@
             // 
             // btnCreate
             // 
-            this.btnCreate.Location = new System.Drawing.Point(254, 224);
+            this.btnCreate.Location = new System.Drawing.Point(254, 205);
             this.btnCreate.Name = "btnCreate";
             this.btnCreate.Size = new System.Drawing.Size(148, 39);
             this.btnCreate.TabIndex = 5;
@@ -101,14 +102,14 @@
             // 
             // txtName
             // 
-            this.txtName.Location = new System.Drawing.Point(15, 59);
+            this.txtName.Location = new System.Drawing.Point(12, 93);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(100, 20);
             this.txtName.TabIndex = 6;
             // 
             // txtEmail
             // 
-            this.txtEmail.Location = new System.Drawing.Point(254, 59);
+            this.txtEmail.Location = new System.Drawing.Point(254, 93);
             this.txtEmail.Name = "txtEmail";
             this.txtEmail.Size = new System.Drawing.Size(100, 20);
             this.txtEmail.TabIndex = 7;
@@ -129,7 +130,7 @@
             // 
             // txtPassword
             // 
-            this.txtPassword.Location = new System.Drawing.Point(15, 243);
+            this.txtPassword.Location = new System.Drawing.Point(15, 215);
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.Size = new System.Drawing.Size(100, 20);
             this.txtPassword.TabIndex = 10;
@@ -138,11 +139,24 @@
             // 
             this.epInvestors.ContainerControl = this;
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.MediumSeaGreen;
+            this.label1.Location = new System.Drawing.Point(9, 9);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(99, 20);
+            this.label1.TabIndex = 11;
+            this.label1.Text = "TradeTrack";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            // 
             // SignupForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(506, 320);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.txtPassword);
             this.Controls.Add(this.txtBalance);
             this.Controls.Add(this.txtPhone);
@@ -176,5 +190,6 @@
         private System.Windows.Forms.TextBox txtBalance;
         private System.Windows.Forms.TextBox txtPassword;
         private System.Windows.Forms.ErrorProvider epInvestors;
+        private System.Windows.Forms.Label label1;
     }
 }

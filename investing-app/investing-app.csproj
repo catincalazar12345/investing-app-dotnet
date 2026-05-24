@@ -72,6 +72,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="Homepage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Homepage.Designer.cs">
+      <DependentUpon>Homepage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Investor.cs" />
     <Compile Include="InvestorsRepository.cs" />
     <Compile Include="LoginForm.cs">
@@ -79,6 +85,12 @@
     </Compile>
     <Compile Include="LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NewPortfolio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewPortfolio.Designer.cs">
+      <DependentUpon>NewPortfolio.cs</DependentUpon>
     </Compile>
     <Compile Include="Portfolio.cs" />
     <Compile Include="PortfolioRepository.cs" />
@@ -107,8 +119,14 @@
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Homepage.resx">
+      <DependentUpon>Homepage.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NewPortfolio.resx">
+      <DependentUpon>NewPortfolio.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>

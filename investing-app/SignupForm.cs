@@ -77,8 +77,15 @@ namespace investing_app
             var repo = new InvestorsRepository();
             repo.CreateInvestor(newInvestor);
             Session.CurrentInvestor= newInvestor;
-            var form = new Form1();
+            var form = new Homepage();
+            this.Hide();
             form.ShowDialog();
+  
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
